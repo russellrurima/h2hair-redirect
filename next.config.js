@@ -14,11 +14,16 @@
  * have confirmed the destination is correct.
  */
 
-const TARGET = (process.env.REDIRECT_TARGET || 'https://h2hair.ca').replace(/\/+$/, '');
+const TARGET = (process.env.REDIRECT_TARGET || "https://www.h2hair.ca").replace(
+  /\/+$/,
+  ""
+);
 const STATUS = Number(process.env.REDIRECT_STATUS || 301);
 
 if (![301, 302, 307, 308].includes(STATUS)) {
-  throw new Error(`REDIRECT_STATUS must be 301, 302, 307 or 308 — got "${process.env.REDIRECT_STATUS}"`);
+  throw new Error(
+    `REDIRECT_STATUS must be 301, 302, 307 or 308 — got "${process.env.REDIRECT_STATUS}"`
+  );
 }
 
 /**
@@ -53,7 +58,7 @@ const nextConfig = {
       // Everything else keeps its path. Query strings are forwarded
       // automatically because the destination declares no query of its own.
       {
-        source: '/:path*',
+        source: "/:path*",
         destination: `${TARGET}/:path*`,
         statusCode: STATUS,
       },
