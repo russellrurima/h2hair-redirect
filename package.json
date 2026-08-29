@@ -1,0 +1,16 @@
+{
+  "name": "h2hair-redirect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "301 redirect service: h2goa.com -> h2hair.ca",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  }
+}
